@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome Ceremony — Rajarata University of Sri Lanka</title>
+
+  <style>
+    /* ============================================================
+       COLOR PALETTE
+       ============================================================ */
+    :root {
+      --forest-green: #456B56;
+      --sky-blue: #A9CFE2;
+      --warm-cream: #F4EBD8;
+      --terracotta: #C97C5D;
+      --deep-green: #263D35;
+
+      /* Supporting light/shadow tones */
+      --cream-bright: #FAF6EC;
+      --cream-shade: #E6DAC2;
+      --green-mid: #355546;
+      --green-soft: #6C8F7C;
+      --terracotta-dark: #A86044;
+      --terracotta-light: #DDA085;
+      --brass-soft: #D6B87A;
+      --sky-light: #DCECF4;
+      --text-muted: #52675E;
+
+      /* Refined typography stacks (no external frameworks) */
+      --font-serif: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Times New Roman', serif;
+      --font-sans: 'Avenir Next', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      font-family: var(--font-sans);
+      color: var(--deep-green);
+      background-color: var(--sky-blue);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    /* Subtle printed-poster paper grain texture */
+    .poster-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    /* Page View Switching */
+    .page {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: none;
+      opacity: 0;
+      transition: opacity 0.55s ease;
+    }
+
+    .page.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    /* Transition Camera Wipe Curtain */
+    .journey-wipe {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      pointer-events: none;
+      opacity: 0;
+      background:
+        radial-gradient(circle at 50% 62%, rgba(244, 235, 216, 0.96) 0%, rgba(169, 207, 226, 0.85) 55%, rgba(38, 61, 53, 0.92) 100%);
+      transition: opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .journey-wipe.active {
+      opacity: 1;
+    }
+
+    /* ============================================================
+       PAGE 1: WELCOME PAGE (MINIATURE TRAIN LANDSCAPE)
+       ============================================================ */
+    #page-welcome {
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 80% 18%, rgba(244, 235, 216, 0.85) 0%, rgba(244, 235, 216, 0.25) 26%, transparent 52%),
+        linear-gradient(180deg, #87B9D4 0%, var(--sky-blue) 42%, #DCECF4 72%, var(--warm-cream) 100%);
+    }
+
+    /* Fullscreen Illustrated Camera Container (zooms on transition) */
+    .world-viewport {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      transform-origin: 50% 76%;
+      transition: transform 1.25s cubic-bezier(0.55, 0.03, 0.28, 1);
+      overflow: hidden;
+    }
+
+    .world-viewport.camera-follow {
+      transform: scale(1.18) translateY(-2%);
+    }
+
+    /* Sky Sun Orb */
+    .sky-sun {
+      position: absolute;
+      top: clamp(28px, 6vh, 64px);
+      right: clamp(28px, 10vw, 130px);
+      width: clamp(64px, 9vw, 112px);
+      height: clamp(64px, 9vw, 112px);
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFFBF0 0%, #F4EBD8 58%, rgba(244, 235, 216, 0) 100%);
+      box-shadow: 0 0 60px 24px rgba(244, 235, 216, 0.48);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Drifting Parallax Clouds */
+    .clouds-wrap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 55%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .cloud-item {
+      position: absolute;
+      opacity: 0.9;
+      animation: cloudDrift var(--dur, 70s) linear infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .cloud-1 { top: 8%; width: clamp(120px, 17vw, 210px); --dur: 86s; --delay: -10s; }
+    .cloud-2 { top: 21%; width: clamp(150px, 21vw, 260px); opacity: 0.72; --dur: 112s; --delay: -44s; }
+    .cloud-3 { top: 14%; width: clamp(100px, 14vw, 175px); opacity: 0.85; --dur: 68s; --delay: -26s; }
+    .cloud-4 { top: 32%; width: clamp(135px, 18vw, 230px); opacity: 0.65; --dur: 94s; --delay: -62s; }
+
+    @keyframes cloudDrift {
+      from { transform: translateX(-25vw); }
+      to { transform: translateX(120vw); }
+    }
+
+    /* Editorial Welcome Panel */
+    .editorial-panel-wrap {
+      position: relative;
+      z-index: 12;
+      width: 100%;
+      padding: clamp(24px, 5vh, 52px) 18px 0;
+      display: flex;
+      justify-content: center;
+      transition: opacity 0.6s ease, transform 0.7s ease;
+    }
+
+    .world-viewport.camera-follow .editorial-panel-wrap {
+      opacity: 0;
+      transform: translateY(-28px) scale(0.95);
+    }
+
+    .editorial-panel {
+      position: relative;
+      width: 100%;
+      max-width: 650px;
+      background:
+        radial-gradient(ellipse 90% 60% at 50% 0%, #FFFFFF 0%, var(--cream-bright) 58%, var(--warm-cream) 100%);
+      border: 1px solid rgba(38, 61, 53, 0.22);
+      border-radius: 12px;
+      padding: clamp(24px, 4.4vw, 40px) clamp(20px, 4.6vw, 46px);
+      text-align: center;
+      box-shadow:
+        0 24px 54px rgba(38, 61, 53, 0.16),
+        0 6px 16px rgba(38, 61, 53, 0.08),
+        inset 0 0 0 5px var(--warm-cream),
+        inset 0 0 0 6px rgba(201, 124, 93, 0.42);
+      animation: panelArrive 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes panelArrive {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .ed-eyebrow {
+      font-size: clamp(0.66rem, 1.3vw, 0.76rem);
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--forest-green);
+      line-height: 1.5;
+    }
+
+    .ed-faculty {
+      font-size: clamp(0.64rem, 1.2vw, 0.74rem);
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .ed-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px auto 12px;
+      width: min(210px, 65%);
+    }
+
+    .ed-divider::before,
+    .ed-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--terracotta), transparent);
+    }
+
+    .ed-divider span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--terracotta);
+    }
+
+    .ed-headline {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2rem, 5.2vw, 3.2rem);
+      line-height: 1.08;
+      color: var(--deep-green);
+      letter-spacing: -0.015em;
+    }
+
+    .ed-headline em {
+      font-style: italic;
+      color: var(--terracotta);
+    }
+
+    .ed-subtext {
+      margin: 8px auto 18px;
+      max-width: 460px;
+      font-family: var(--font-serif);
+      font-size: clamp(0.92rem, 1.8vw, 1.04rem);
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Prominent Graphic Element for 2025/2026 Batch */
+    .batch-graphic {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 26px;
+      margin-bottom: 22px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--deep-green) 0%, var(--forest-green) 100%);
+      color: var(--warm-cream);
+      border: 1.5px solid var(--brass-soft);
+      box-shadow: 0 10px 22px rgba(38, 61, 53, 0.22);
+      position: relative;
+    }
+
+    .batch-graphic::before,
+    .batch-graphic::after {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--terracotta-light);
+    }
+
+    .batch-graphic-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.05;
+    }
+
+    .batch-years {
+      font-family: var(--font-serif);
+      font-size: clamp(1.38rem, 3.1vw, 1.85rem);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--warm-cream);
+    }
+
+    .batch-tag {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--terracotta-light);
+      margin-top: 3px;
+    }
+
+    /* Primary CTA Button: Start Your Journey */
+    .btn-start-journey {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 32px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--terracotta) 0%, var(--terracotta-dark) 100%);
+      color: var(--cream-bright);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow:
+        0 12px 26px rgba(168, 96, 68, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-start-journey:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow:
+        0 16px 32px rgba(168, 96, 68, 0.40),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-start-journey:active {
+      transform: translateY(-1px) scale(0.99);
+    }
+
+    /* ---------- Miniature Illustrated Landscape & Track ---------- */
+    .landscape-stage {
+      position: relative;
+      width: 100%;
+      height: clamp(220px, 37vh, 330px);
+      margin-top: auto;
+      z-index: 6;
+      overflow: hidden;
+    }
+
+    #landscape-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Parallax looping hills & trees */
+    .parallax-track {
+      animation: parallaxLoop var(--speed, 40s) linear infinite;
+      will-change: transform;
+    }
+
+    .p-slow { --speed: 62s; }
+    .p-mid { --speed: 38s; }
+    .p-fast { --speed: 22s; }
+
+    @keyframes parallaxLoop {
+      from { transform: translateX(0); }
+      to { transform: translateX(-1200px); }
+    }
+
+    /* Rotating train wheels */
+    .wheel-spin {
+      transform-box: fill-box;
+      transform-origin: center center;
+      animation: wheelRotate 0.95s linear infinite;
+    }
+
+    @keyframes wheelRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Smoke Puff Particle Layer */
+    .smoke-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 8;
+    }
+
+    .smoke-puff {
+      position: absolute;
+      width: var(--s, 14px);
+      height: var(--s, 14px);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 253, 248, 0.94) 0%, rgba(244, 235, 216, 0.65) 55%, rgba(244, 235, 216, 0) 100%);
+      pointer-events: none;
+      animation: smokeRise var(--dur, 2.2s) ease-out forwards;
+    }
+
+    @keyframes smokeRise {
+      0% {
+        transform: translate(0, 0) scale(0.55);
+        opacity: 0.85;
+      }
+      55% {
+        opacity: 0.55;
+      }
+      100% {
+        transform: translate(-44px, -78px) scale(2.35);
+        opacity: 0;
+      }
+    }
+
+    /* Foreground Train Zoom Transition Overlay */
+    .train-foreground-zoom {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 65;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .train-foreground-zoom.active {
+      display: flex;
+    }
+
+    .zoom-locomotive {
+      width: min(520px, 90vw);
+      height: auto;
+      transform: translate3d(-45vw, 18vh, 0) scale(0.55);
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    .zoom-locomotive.charge {
+      animation: trainToForeground 1.25s cubic-bezier(0.52, 0.04, 0.28, 1) forwards;
+    }
+
+    @keyframes trainToForeground {
+      0% {
+        transform: translate3d(-42vw, 20vh, 0) scale(0.52);
+        opacity: 1;
+      }
+      42% {
+        transform: translate3d(0vw, 10vh, 0) scale(1.22);
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(28vw, -2vh, 0) scale(2.8);
+        opacity: 0.25;
+      }
+    }
+
+    /* ============================================================
+       PAGE 2: DETAILS PAGE (STATION & INFORMATION BOARD)
+       ============================================================ */
+    #page-details {
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      background:
+        radial-gradient(ellipse 80% 42% at 50% 0%, rgba(244, 235, 216, 0.72) 0%, transparent 65%),
+        linear-gradient(180deg, #98C5DC 0%, var(--sky-blue) 26%, var(--sky-light) 48%, #DCE7DE 72%, var(--forest-green) 100%);
+      padding: clamp(20px, 4vh, 42px) clamp(14px, 3vw, 28px) clamp(38px, 6vh, 64px);
+    }
+
+    .station-scene {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Station Canopy & Sign Header */
+    .station-canopy {
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: -14px;
+      z-index: 12;
+      opacity: 0;
+      transform: translateY(-18px);
+      transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #page-details.arrived .station-canopy {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Architectural Station Roof */
+    .canopy-roof {
+      width: 104%;
+      max-width: 750px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 12px 22px rgba(38, 61, 53, 0.24));
+    }
+
+    /* Hanging Station Sign Displaying "Welcome Ceremony" */
+    .station-sign-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: -12px;
+      position: relative;
+    }
+
+    .sign-chains {
+      display: flex;
+      justify-content: space-between;
+      width: 66%;
+      min-width: 180px;
+      height: 18px;
+      pointer-events: none;
+    }
+
+    .sign-chains span {
+      width: 2.5px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--brass-soft), var(--deep-green));
+    }
+
+    .station-sign {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 34px 14px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, var(--deep-green) 0%, #1F332C 100%);
+      border: 2.5px solid var(--brass-soft);
+      box-shadow:
+        0 14px 28px rgba(38, 61, 53, 0.30),
+        inset 0 0 0 2px rgba(244, 235, 216, 0.14);
+      text-align: center;
+    }
+
+    .sign-platform-tag {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--terracotta-light);
+      margin-bottom: 3px;
+    }
+
+    .sign-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.38rem, 3.6vw, 2.05rem);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--warm-cream);
+      line-height: 1.15;
+    }
+
+    /* Warm hanging platform lamps on sides of the board */
+    .platform-pillars {
+      width: 92%;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 12px;
+      height: 18px;
+      z-index: 8;
+    }
+
+    .pillar {
+      width: 12px;
+      height: 22px;
+      background: linear-gradient(90deg, #1E312A 0%, var(--forest-green) 50%, #1E312A 100%);
+    }
+
+    /* Large Station Information Board */
+    .info-board {
+      position: relative;
+      width: 100%;
+      border-radius: 14px;
+      background: linear-gradient(180deg, var(--deep-green) 0%, var(--green-mid) 100%);
+      padding: clamp(10px, 2vw, 16px);
+      box-shadow:
+        0 28px 64px rgba(38, 61, 53, 0.34),
+        0 8px 20px rgba(38, 61, 53, 0.20);
+      border: 1.5px solid rgba(214, 184, 122, 0.55);
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.85s ease 0.25s, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+      z-index: 10;
+    }
+
+    #page-details.arrived .info-board {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Crisp Warm Cream Readable Inner Board */
+    .info-board-inner {
+      position: relative;
+      border-radius: 9px;
+      background:
+        radial-gradient(ellipse 90% 42% at 50% 0%, #FFFFFF 0%, var(--cream-bright) 58%, var(--warm-cream) 100%);
+      padding: clamp(28px, 4.8vw, 48px) clamp(20px, 4.6vw, 46px);
+      text-align: center;
+      box-shadow: inset 0 0 0 1px rgba(38, 61, 53, 0.12);
+    }
+
+    /* Corner brass rivets */
+    .rivet {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #F0D9A3 0%, var(--brass-soft) 55%, #8D713E 100%);
+      box-shadow: 0 1px 2px rgba(38, 61, 53, 0.4);
+    }
+    .rivet-tl { top: 12px; left: 12px; }
+    .rivet-tr { top: 12px; right: 12px; }
+    .rivet-bl { bottom: 12px; left: 12px; }
+    .rivet-br { bottom: 12px; right: 12px; }
+
+    /* Top miniature railway header accent */
+    .board-route-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--terracotta-dark);
+    }
+
+    .board-route-bar span.dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--terracotta);
+    }
+
+    .board-route-bar span.dash {
+      width: 34px;
+      height: 1.5px;
+      background: repeating-linear-gradient(90deg, var(--terracotta) 0 5px, transparent 5px 9px);
+    }
+
+    .board-university {
+      font-size: clamp(0.76rem, 1.55vw, 0.88rem);
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--deep-green);
+      line-height: 1.5;
+    }
+
+    .board-faculty {
+      font-size: clamp(0.72rem, 1.4vw, 0.82rem);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--forest-green);
+      margin-top: 3px;
+    }
+
+    .board-rule {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 18px auto 16px;
+      width: min(240px, 70%);
+    }
+
+    .board-rule::before,
+    .board-rule::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(69, 107, 86, 0.45), transparent);
+    }
+
+    .board-rule span {
+      width: 7px;
+      height: 7px;
+      transform: rotate(45deg);
+      background: var(--terracotta);
+    }
+
+    .board-batch-pill {
+      display: inline-block;
+      padding: 7px 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--forest-green) 0%, var(--deep-green) 100%);
+      color: var(--warm-cream);
+      font-family: var(--font-serif);
+      font-size: clamp(1rem, 2.1vw, 1.18rem);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+      border: 1px solid var(--brass-soft);
+    }
+
+    .board-event-name {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 4.6vw, 2.75rem);
+      font-weight: 400;
+      color: var(--deep-green);
+      line-height: 1.12;
+      margin-bottom: 8px;
+    }
+
+    .board-welcome-line {
+      font-size: clamp(0.9rem, 1.6vw, 0.98rem);
+      line-height: 1.6;
+      color: var(--text-muted);
+      max-width: 470px;
+      margin: 0 auto 24px;
+    }
+
+    /* Timetable-inspired Readable Information Rows */
+    .timetable-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 560px;
+      margin: 0 auto 24px;
+      text-align: left;
+    }
+
+    .tt-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 15px 16px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(69, 107, 86, 0.18);
+      border-left: 4px solid var(--terracotta);
+      box-shadow: 0 4px 12px rgba(38, 61, 53, 0.05);
+    }
+
+    .tt-card.full {
+      grid-column: 1 / -1;
+      border-left-color: var(--forest-green);
+    }
+
+    .tt-icon {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: rgba(169, 207, 226, 0.34);
+      color: var(--deep-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tt-label {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--terracotta-dark);
+      margin-bottom: 3px;
+    }
+
+    .tt-value {
+      font-family: var(--font-serif);
+      font-size: clamp(0.98rem, 1.9vw, 1.12rem);
+      font-weight: 600;
+      color: var(--deep-green);
+      line-height: 1.38;
+    }
+
+    /* Organizer Footer */
+    .board-footer {
+      padding-top: 18px;
+      border-top: 1px dashed rgba(69, 107, 86, 0.32);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .board-org-label {
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .board-org-value {
+      font-family: var(--font-serif);
+      font-size: clamp(0.88rem, 1.65vw, 1rem);
+      color: var(--deep-green);
+      line-height: 1.48;
+      max-width: 460px;
+    }
+
+    /* Subtle Arrived Train Silhouette Along Bottom Edge of Station */
+    .station-platform-bar {
+      width: 100%;
+      margin-top: -8px;
+      z-index: 6;
+      opacity: 0;
+      transform: translateX(-30px);
+      transition: opacity 0.9s ease 0.55s, transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.55s;
+    }
+
+    #page-details.arrived .station-platform-bar {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Return Button */
+    .station-actions {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.6s ease 0.75s, transform 0.6s ease 0.75s;
+    }
+
+    #page-details.arrived .station-actions {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 24px;
+      border-radius: 999px;
+      border: 1.5px solid var(--warm-cream);
+      background: rgba(38, 61, 53, 0.88);
+      color: var(--warm-cream);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(38, 61, 53, 0.24);
+      transition: transform 0.24s ease, background 0.24s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-back:hover {
+      background: var(--deep-green);
+      transform: translateY(-2px);
+    }
+
+    /* ---------- Responsive Refinements ---------- */
+    @media (max-width: 640px) {
+      .timetable-grid {
+        grid-template-columns: 1fr;
+      }
+      .editorial-panel {
+        padding: 22px 16px 24px;
+      }
+      .landscape-stage {
+        height: 215px;
+      }
+      .station-sign {
+        padding: 10px 22px 12px;
+      }
+      .info-board-inner {
+        padding: 24px 16px 26px;
+      }
+      .btn-start-journey {
+        padding: 13px 26px;
+        font-size: 0.82rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .parallax-track, .cloud-item, .wheel-spin {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Subtle Poster Paper Grain -->
+  <div class="poster-grain" aria-hidden="true"></div>
+
+  <!-- Camera Follow Transition Wipe -->
+  <div class="journey-wipe" id="journey-wipe" aria-hidden="true"></div>
+
+  <!-- Shared Reusable SVG Artwork (Train & Trees & Clouds) -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true">
+    <defs>
+      <!-- Sculpted Cloud -->
+      <g id="cloud-svg">
+        <path d="M18,48 C8,48 0,41 0,32 C0,24 6,17 14,16 C17,7 26,0 37,0 C47,0 55,6 58,14 C61,11 66,10 71,10 C81,10 89,17 91,26 C99,27 105,33 105,40 C105,45 99,48 91,48 Z" fill="#FAF6EC" />
+      </g>
+
+      <!-- Cypress / Forest Tree -->
+      <g id="tree-pine">
+        <rect x="-2.5" y="-12" width="5" height="14" rx="1" fill="#3C2D23" />
+        <path d="M0,-54 L-15,-18 L15,-18 Z" fill="#263D35" />
+        <path d="M0,-62 L-12,-28 L12,-28 Z" fill="#375748" />
+        <path d="M0,-68 L-9,-40 L9,-40 Z" fill="#456B56" />
+      </g>
+
+      <!-- Round Illustrated Tree -->
+      <g id="tree-round">
+        <rect x="-2.5" y="-14" width="5" height="16" rx="1" fill="#4A372B" />
+        <circle cx="-6" cy="-24" r="12" fill="#2F4A3D" />
+        <circle cx="6" cy="-23" r="11" fill="#456B56" />
+        <circle cx="0" cy="-31" r="13" fill="#5A826A" />
+        <circle cx="-3" cy="-34" r="5" fill="#7DA38B" opacity="0.55" />
+      </g>
+
+      <!-- Spoked Miniature Train Wheel -->
+      <g id="spoked-wheel">
+        <circle cx="0" cy="0" r="11" fill="#263D35" stroke="#C97C5D" stroke-width="2.2" />
+        <circle cx="0" cy="0" r="7.5" fill="none" stroke="#D6B87A" stroke-width="1.2" />
+        <line x1="-8" y1="0" x2="8" y2="0" stroke="#F4EBD8" stroke-width="1.4" />
+        <line x1="0" y1="-8" x2="0" y2="8" stroke="#F4EBD8" stroke-width="1.4" />
+        <circle cx="0" cy="0" r="2.6" fill="#D6B87A" />
+      </g>
+
+      <!-- Stylish 3D-Shaded Miniature Locomotive + Carriage (facing right) -->
+      <g id="mini-train-full">
+        <!-- Soft track shadow -->
+        <ellipse cx="-26" cy="5" rx="115" ry="6" fill="rgba(38,61,53,0.22)" />
+
+        <!-- Coupling bar -->
+        <rect x="-28" y="-16" width="18" height="4" rx="1.5" fill="#263D35" />
+
+        <!-- Passenger Carriage (Rear Left) -->
+        <g transform="translate(-128, 0)">
+          <!-- Undercarriage -->
+          <rect x="0" y="-14" width="102" height="8" rx="2" fill="#263D35" />
+          <!-- Terracotta body -->
+          <rect x="2" y="-44" width="98" height="31" rx="4" fill="#C97C5D" stroke="#263D35" stroke-width="1" />
+          <!-- Cream window band -->
+          <rect x="2" y="-39" width="98" height="15" fill="#F4EBD8" />
+          <!-- Illuminated carriage windows -->
+          <rect x="10" y="-36" width="17" height="10" rx="2" fill="#FFF7DE" stroke="#456B56" stroke-width="1" />
+          <rect x="33" y="-36" width="17" height="10" rx="2" fill="#FFF7DE" stroke="#456B56" stroke-width="1" />
+          <rect x="56" y="-36" width="17" height="10" rx="2" fill="#FFF7DE" stroke="#456B56" stroke-width="1" />
+          <rect x="79" y="-36" width="14" height="10" rx="2" fill="#FFF7DE" stroke="#456B56" stroke-width="1" />
+          <!-- Arched shaded carriage roof -->
+          <path d="M-2,-44 Q51,-54 104,-44 Z" fill="#263D35" />
+          <path d="M6,-45 Q51,-52 96,-45" fill="none" stroke="#6C8F7C" stroke-width="1.4" opacity="0.7" />
+          <!-- Spinning Carriage Wheels -->
+          <g transform="translate(22, -6)"><use href="#spoked-wheel" class="wheel-spin" /></g>
+          <g transform="translate(80, -6)"><use href="#spoked-wheel" class="wheel-spin" /></g>
+        </g>
+
+        <!-- Locomotive (Front Right) -->
+        <g transform="translate(-12, 0)">
+          <!-- Terracotta cowcatcher -->
+          <polygon points="94,-6 112,-3 94,-18" fill="#C97C5D" stroke="#263D35" stroke-width="1" stroke-linejoin="round" />
+          <!-- Undercarriage chassis -->
+          <rect x="0" y="-14" width="96" height="9" rx="2" fill="#263D35" />
+          <!-- Cab -->
+          <rect x="0" y="-56" width="40" height="42" rx="3" fill="#456B56" stroke="#263D35" stroke-width="1" />
+          <!-- Cab cream trim stripe -->
+          <rect x="0" y="-26" width="40" height="5" fill="#F4EBD8" />
+          <!-- Cab window -->
+          <rect x="12" y="-48" width="19" height="16" rx="2.5" fill="#FFF7DE" stroke="#263D35" stroke-width="1.2" />
+          <!-- Cab Roof -->
+          <path d="M-5,-56 Q20,-64 46,-56 Z" fill="#263D35" />
+          <!-- Boiler cylinder (3D gradient feel via stacked rects) -->
+          <rect x="38" y="-42" width="56" height="28" rx="4" fill="#263D35" />
+          <rect x="38" y="-40" width="56" height="11" rx="2" fill="#456B56" opacity="0.85" />
+          <rect x="38" y="-39" width="56" height="3.5" fill="#6C8F7C" opacity="0.6" />
+          <!-- Boiler decorative brass/terracotta bands -->
+          <rect x="52" y="-42" width="4" height="28" fill="#D6B87A" />
+          <rect x="70" y="-42" width="4" height="28" fill="#C97C5D" />
+          <!-- Boiler dome -->
+          <path d="M53,-42 C53,-51 67,-51 67,-42 Z" fill="#D6B87A" stroke="#263D35" stroke-width="0.9" />
+          <!-- Tall Chimney Smokestack -->
+          <path d="M77,-42 L74,-62 L89,-62 L86,-42 Z" fill="#263D35" />
+          <rect x="72" y="-65" width="19" height="4.5" rx="1.5" fill="#C97C5D" />
+          <!-- Warm Front Headlamp & Subtle Cone -->
+          <circle cx="94" cy="-32" r="4.5" fill="#FFF4CC" stroke="#D6B87A" stroke-width="1.2" />
+          <polygon points="98,-32 142,-44 142,-18" fill="rgba(255, 244, 204, 0.22)" />
+          <!-- Spinning Locomotive Wheels -->
+          <g transform="translate(20, -6)"><use href="#spoked-wheel" class="wheel-spin" /></g>
+          <g transform="translate(54, -6)"><use href="#spoked-wheel" class="wheel-spin" /></g>
+          <g transform="translate(82, -6)"><use href="#spoked-wheel" class="wheel-spin" /></g>
+          <!-- Connecting rod -->
+          <line x1="20" y1="-6" x2="82" y2="-6" stroke="#D6B87A" stroke-width="2.4" stroke-linecap="round" opacity="0.85" />
+        </g>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- Foreground Train Charge Animation Overlay -->
+  <div class="train-foreground-zoom" id="train-zoom-wrap" aria-hidden="true">
+    <svg class="zoom-locomotive" id="zoom-locomotive" viewBox="-145 -80 295 100">
+      <use href="#mini-train-full" />
+    </svg>
+  </div>
+
+  <!-- ============================================================
+       PAGE 1: WELCOME PAGE
+       ============================================================ -->
+  <main id="page-welcome" class="page active" aria-label="Welcome Page">
+    <div class="world-viewport" id="world-viewport">
+      <!-- Warm Sun -->
+      <div class="sky-sun" aria-hidden="true"></div>
+
+      <!-- Drifting Clouds -->
+      <div class="clouds-wrap" aria-hidden="true">
+        <svg class="cloud-item cloud-1" viewBox="0 0 105 49"><use href="#cloud-svg" /></svg>
+        <svg class="cloud-item cloud-2" viewBox="0 0 105 49"><use href="#cloud-svg" /></svg>
+        <svg class="cloud-item cloud-3" viewBox="0 0 105 49"><use href="#cloud-svg" /></svg>
+        <svg class="cloud-item cloud-4" viewBox="0 0 105 49"><use href="#cloud-svg" /></svg>
+      </div>
+
+      <!-- Large Editorial Welcome Panel -->
+      <div class="editorial-panel-wrap">
+        <section class="editorial-panel">
+          <p class="ed-eyebrow" id="welcome-university"></p>
+          <p class="ed-faculty" id="welcome-faculty"></p>
+
+          <div class="ed-divider" aria-hidden="true"><span></span></div>
+
+          <h1 class="ed-headline" id="welcome-headline"></h1>
+          <p class="ed-subtext" id="welcome-subtext"></p>
+
+          <!-- Prominent Batch Graphic Element -->
+          <div>
+            <div class="batch-graphic">
+              <div class="batch-graphic-inner">
+                <span class="batch-years" id="welcome-batch-years"></span>
+                <span class="batch-tag" id="welcome-batch-label"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Start Your Journey CTA -->
+          <div>
+            <button type="button" class="btn-start-journey" id="btn-start-journey">
+              <span id="welcome-cta-text"></span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Miniature Illustrated Rolling Hills, Trees, Curved Track & Moving Train -->
+      <div class="landscape-stage" id="landscape-stage" aria-hidden="true">
+        <div class="smoke-layer" id="smoke-layer"></div>
+
+        <svg id="landscape-svg" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice">
+          <!-- Distant Misty Hills (Slow Parallax) -->
+          <g class="parallax-track p-slow">
+            <path d="M0,190 Q150,115 300,170 T600,150 T900,175 T1200,190 L1200,320 L0,320 Z" fill="#81A69B" />
+            <path d="M1200,190 Q1350,115 1500,170 T1800,150 T2100,175 T2400,190 L2400,320 L1200,320 Z" fill="#81A69B" />
+          </g>
+
+          <!-- Mid-Ground Rolling Forest Green Hills + Trees (Medium Parallax) -->
+          <g class="parallax-track p-mid">
+            <!-- Tile 1 -->
+            <path d="M0,218 Q200,155 420,210 T840,196 T1200,218 L1200,320 L0,320 Z" fill="#456B56" />
+            <g transform="translate(115, 198) scale(0.82)"><use href="#tree-round" /></g>
+            <g transform="translate(150, 200) scale(0.68)"><use href="#tree-pine" /></g>
+            <g transform="translate(360, 204) scale(0.76)"><use href="#tree-pine" /></g>
+            <g transform="translate(560, 196) scale(0.86)"><use href="#tree-round" /></g>
+            <g transform="translate(790, 194) scale(0.78)"><use href="#tree-pine" /></g>
+            <g transform="translate(1030, 208) scale(0.84)"><use href="#tree-round" /></g>
+            <!-- Miniature hillside terracotta cottage -->
+            <g transform="translate(650, 178)">
+              <rect x="0" y="10" width="24" height="16" fill="#F4EBD8" />
+              <polygon points="-4,11 12,-2 28,11" fill="#C97C5D" />
+              <rect x="9" y="17" width="6" height="9" fill="#263D35" />
+            </g>
+
+            <!-- Tile 2 (seamless loop) -->
+            <path d="M1200,218 Q1400,155 1620,210 T2040,196 T2400,218 L2400,320 L1200,320 Z" fill="#456B56" />
+            <g transform="translate(1315, 198) scale(0.82)"><use href="#tree-round" /></g>
+            <g transform="translate(1350, 200) scale(0.68)"><use href="#tree-pine" /></g>
+            <g transform="translate(1560, 204) scale(0.76)"><use href="#tree-pine" /></g>
+            <g transform="translate(1760, 196) scale(0.86)"><use href="#tree-round" /></g>
+            <g transform="translate(1990, 194) scale(0.78)"><use href="#tree-pine" /></g>
+            <g transform="translate(2230, 208) scale(0.84)"><use href="#tree-round" /></g>
+            <g transform="translate(1850, 178)">
+              <rect x="0" y="10" width="24" height="16" fill="#F4EBD8" />
+              <polygon points="-4,11 12,-2 28,11" fill="#C97C5D" />
+              <rect x="9" y="17" width="6" height="9" fill="#263D35" />
+            </g>
+          </g>
+
+          <!-- Track Embankment Ground -->
+          <path d="M-40,262 Q300,214 600,248 T1240,228 L1240,325 L-40,325 Z" fill="#355546" />
+
+          <!-- Curved Railway Track -->
+          <path
+            id="railway-curve"
+            d="M -180,268 Q 280,216 610,248 T 1380,228"
+            fill="none"
+            stroke="#263D35"
+            stroke-width="11"
+            stroke-linecap="round"
+          />
+          <!-- Wooden railway sleepers (populated neatly along curve via JS) -->
+          <g id="sleepers-group"></g>
+          <!-- Top shiny steel rail -->
+          <path
+            d="M -180,265 Q 280,213 610,245 T 1380,225"
+            fill="none"
+            stroke="#D6B87A"
+            stroke-width="2.4"
+          />
+          <!-- Lower rail highlight -->
+          <path
+            d="M -180,271 Q 280,219 610,251 T 1380,231"
+            fill="none"
+            stroke="#A9CFE2"
+            stroke-width="1.6"
+            opacity="0.7"
+          />
+
+          <!-- Animated Miniature 3D Train traveling along the curved track -->
+          <g id="moving-train" transform="translate(220, 240) scale(0.95)">
+            <use href="#mini-train-full" />
+          </g>
+
+          <!-- Foreground Passing Trees & Slopes (Fast Parallax) -->
+          <g class="parallax-track p-fast">
+            <path d="M0,295 Q180,272 360,294 T720,288 T1080,296 T1200,295 L1200,325 L0,325 Z" fill="#263D35" />
+            <g transform="translate(95, 305) scale(0.64)"><use href="#tree-pine" /></g>
+            <g transform="translate(460, 308) scale(0.56)"><use href="#tree-round" /></g>
+            <g transform="translate(880, 306) scale(0.62)"><use href="#tree-pine" /></g>
+
+            <path d="M1200,295 Q1380,272 1560,294 T1920,288 T2280,296 T2400,295 L2400,325 L1200,325 Z" fill="#263D35" />
+            <g transform="translate(1295, 305) scale(0.64)"><use href="#tree-pine" /></g>
+            <g transform="translate(1660, 308) scale(0.56)"><use href="#tree-round" /></g>
+            <g transform="translate(2080, 306) scale(0.62)"><use href="#tree-pine" /></g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============================================================
+       PAGE 2: DETAILS PAGE (STATION & INFORMATION BOARD)
+       ============================================================ -->
+  <main id="page-details" class="page" aria-label="Invitation Details Page">
+    <div class="station-scene">
+      <!-- Station Roof Canopy + Sign displaying "Welcome Ceremony" -->
+      <header class="station-canopy">
+        <svg class="canopy-roof" viewBox="0 0 760 88" aria-hidden="true">
+          <!-- Roof apex -->
+          <polygon points="380,6 750,56 10,56" fill="#263D35" />
+          <polygon points="380,6 680,56 80,56" fill="#456B56" />
+          <!-- Terracotta tile trim -->
+          <rect x="0" y="54" width="760" height="12" rx="3" fill="#C97C5D" />
+          <rect x="0" y="65" width="760" height="4" fill="#D6B87A" />
+          <!-- Delicate scalloped canopy valance -->
+          <path d="M10,69 Q30,84 50,69 Q70,84 90,69 Q110,84 130,69 Q150,84 170,69 Q190,84 210,69 Q230,84 250,69 Q270,84 290,69 Q310,84 330,69 Q350,84 370,69 Q390,84 410,69 Q430,84 450,69 Q470,84 490,69 Q510,84 530,69 Q550,84 570,69 Q590,84 610,69 Q630,84 650,69 Q670,84 690,69 Q710,84 730,69 L750,69" fill="none" stroke="#F4EBD8" stroke-width="2.5" opacity="0.85" />
+          <!-- Decorative brass finial -->
+          <circle cx="380" cy="6" r="5" fill="#D6B87A" />
+        </svg>
+
+        <!-- Hanging Station Sign -->
+        <div class="station-sign-wrap">
+          <div class="sign-chains" aria-hidden="true"><span></span><span></span></div>
+          <div class="station-sign">
+            <span class="sign-platform-tag" id="sign-platform-tag"></span>
+            <h2 class="sign-title" id="station-sign-title"></h2>
+          </div>
+        </div>
+      </header>
+
+      <div class="platform-pillars" aria-hidden="true">
+        <span class="pillar"></span>
+        <span class="pillar"></span>
+      </div>
+
+      <!-- Large Station Information Board -->
+      <article class="info-board">
+        <div class="info-board-inner">
+          <!-- Brass Corner Rivets -->
+          <span class="rivet rivet-tl" aria-hidden="true"></span>
+          <span class="rivet rivet-tr" aria-hidden="true"></span>
+          <span class="rivet rivet-bl" aria-hidden="true"></span>
+          <span class="rivet rivet-br" aria-hidden="true"></span>
+
+          <div class="board-route-bar" aria-hidden="true">
+            <span class="dot"></span>
+            <span class="dash"></span>
+            <span>Arrival Information</span>
+            <span class="dash"></span>
+            <span class="dot"></span>
+          </div>
+
+          <p class="board-university" id="detail-university"></p>
+          <p class="board-faculty" id="detail-faculty"></p>
+
+          <div class="board-rule" aria-hidden="true"><span></span></div>
+
+          <div class="board-batch-pill" id="detail-batch"></div>
+          <h3 class="board-event-name" id="detail-event"></h3>
+          <p class="board-welcome-line" id="detail-welcome-copy"></p>
+
+          <!-- Clear Readable Event Timetable Grid -->
+          <div class="timetable-grid">
+            <div class="tt-card">
+              <div class="tt-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+              </div>
+              <div>
+                <p class="tt-label">Date</p>
+                <p class="tt-value" id="detail-date"></p>
+              </div>
+            </div>
+
+            <div class="tt-card">
+              <div class="tt-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </div>
+              <div>
+                <p class="tt-label">Time</p>
+                <p class="tt-value" id="detail-time"></p>
+              </div>
+            </div>
+
+            <div class="tt-card full">
+              <div class="tt-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </div>
+              <div>
+                <p class="tt-label">Venue</p>
+                <p class="tt-value" id="detail-venue"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Organizer Footer -->
+          <footer class="board-footer">
+            <span class="board-org-label">Organized By</span>
+            <p class="board-org-value" id="detail-organizer"></p>
+          </footer>
+        </div>
+      </article>
+
+      <!-- Subtle Parked Train Along Bottom Station Platform -->
+      <div class="station-platform-bar" aria-hidden="true">
+        <svg viewBox="0 0 720 82" width="100%" height="auto">
+          <!-- Platform rail -->
+          <line x1="0" y1="74" x2="720" y2="74" stroke="#D6B87A" stroke-width="3" />
+          <line x1="0" y1="78" x2="720" y2="78" stroke="#263D35" stroke-width="4" />
+          <!-- Miniature parked train arriving from left -->
+          <g transform="translate(215, 72) scale(0.82)">
+            <use href="#mini-train-full" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Back Button -->
+      <div class="station-actions">
+        <button type="button" class="btn-back" id="btn-back-welcome">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+          </svg>
+          <span id="back-btn-text"></span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    /* ============================================================
+       EDITABLE INVITATION CONFIGURATION
+       Change any text inside the quotation marks below to update
+       both pages of your digital invitation easily.
+       ============================================================ */
+    const INVITATION_CONFIG = {
+      // Browser tab title
+      pageTitle: 'Welcome Ceremony — Rajarata University of Sri Lanka',
+
+      // Welcome page headline & subtitle
+      welcomeHeadline: 'All Aboard for a New Beginning',
+      welcomeSubtext: 'Join us as we begin an inspiring chapter of learning, friendship, and discovery together.',
+      startButtonText: 'Start Your Journey',
+
+      // Batch badge text shown on the welcome panel
+      batchYears: '2025/2026',
+      batchLabel: 'Batch',
+
+      // Station sign eyebrow on the details page
+      stationPlatformLabel: 'Now Arriving At',
+      detailsWelcomeCopy: 'You are warmly invited to celebrate the official arrival and welcome of the incoming batch.',
+      backButtonText: 'Back to Journey',
+
+      // Exact official event details (do not change)
+      university: 'Rajarata University of Sri Lanka',
+      faculty: 'Faculty of Management Studies',
+      batch: '2025/2026 Batch',
+      event: 'Welcome Ceremony',
+      date: 'Tuesday, 29th of December 2026',
+      time: '8.30 a.m.',
+      venue: 'Main Students’ Centre, Students’ Union',
+      organizer: 'Faculty of Management Studies, Rajarata University of Sri Lanka'
+    };
+
+    /* ============================================================
+       APPLICATION LOGIC (No edits needed below this line)
+       ============================================================ */
+    (function () {
+      'use strict';
+
+      // Populate text from INVITATION_CONFIG
+      document.title = INVITATION_CONFIG.pageTitle;
+      document.getElementById('welcome-university').textContent = INVITATION_CONFIG.university;
+      document.getElementById('welcome-faculty').textContent = INVITATION_CONFIG.faculty;
+      document.getElementById('welcome-subtext').textContent = INVITATION_CONFIG.welcomeSubtext;
+      document.getElementById('welcome-batch-years').textContent = INVITATION_CONFIG.batchYears;
+      document.getElementById('welcome-batch-label').textContent = INVITATION_CONFIG.batchLabel;
+      document.getElementById('welcome-cta-text').textContent = INVITATION_CONFIG.startButtonText;
+
+      // Style final two words in italic terracotta for editorial flair
+      const hlEl = document.getElementById('welcome-headline');
+      const hlWords = INVITATION_CONFIG.welcomeHeadline.trim().split(' ');
+      if (hlWords.length > 2) {
+        const lastTwo = hlWords.splice(-2).join(' ');
+        hlEl.textContent = hlWords.join(' ') + ' ';
+        const em = document.createElement('em');
+        em.textContent = lastTwo;
+        hlEl.appendChild(em);
+      } else {
+        hlEl.textContent = INVITATION_CONFIG.welcomeHeadline;
+      }
+
+      // Details page content
+      document.getElementById('sign-platform-tag').textContent = INVITATION_CONFIG.stationPlatformLabel;
+      document.getElementById('station-sign-title').textContent = INVITATION_CONFIG.event;
+      document.getElementById('detail-university').textContent = INVITATION_CONFIG.university;
+      document.getElementById('detail-faculty').textContent = INVITATION_CONFIG.faculty;
+      document.getElementById('detail-batch').textContent = INVITATION_CONFIG.batch;
+      document.getElementById('detail-event').textContent = INVITATION_CONFIG.event;
+      document.getElementById('detail-welcome-copy').textContent = INVITATION_CONFIG.detailsWelcomeCopy;
+      document.getElementById('detail-date').textContent = INVITATION_CONFIG.date;
+      document.getElementById('detail-time').textContent = INVITATION_CONFIG.time;
+      document.getElementById('detail-venue').textContent = INVITATION_CONFIG.venue;
+      document.getElementById('detail-organizer').textContent = INVITATION_CONFIG.organizer;
+      document.getElementById('back-btn-text').textContent = INVITATION_CONFIG.backButtonText;
+
+      // DOM References
+      const pageWelcome = document.getElementById('page-welcome');
+      const pageDetails = document.getElementById('page-details');
+      const worldViewport = document.getElementById('world-viewport');
+      const railwayCurve = document.getElementById('railway-curve');
+      const sleepersGroup = document.getElementById('sleepers-group');
+      const movingTrain = document.getElementById('moving-train');
+      const landscapeSvg = document.getElementById('landscape-svg');
+      const landscapeStage = document.getElementById('landscape-stage');
+      const smokeLayer = document.getElementById('smoke-layer');
+      const btnStart = document.getElementById('btn-start-journey');
+      const btnBack = document.getElementById('btn-back-welcome');
+      const journeyWipe = document.getElementById('journey-wipe');
+      const trainZoomWrap = document.getElementById('train-zoom-wrap');
+      const zoomLocomotive = document.getElementById('zoom-locomotive');
+
+      let trackLength = 0;
+      let trainRaf = null;
+      let smokeTimer = null;
+      let trainProgress = 0.25;
+      let isTransitioning = false;
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Draw wooden railway sleepers neatly along the curved path
+      function buildSleepers() {
+        trackLength = railwayCurve.getTotalLength();
+        sleepersGroup.innerHTML = '';
+        const step = 22;
+        for (let d = 0; d <= trackLength; d += step) {
+          const p = railwayCurve.getPointAtLength(d);
+          const p2 = railwayCurve.getPointAtLength(Math.min(trackLength, d + 4));
+          const angle = Math.atan2(p2.y - p.y, p2.x - p.x) * (180 / Math.PI);
+          const sleeper = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          sleeper.setAttribute('x', '-3');
+          sleeper.setAttribute('y', '-7');
+          sleeper.setAttribute('width', '6');
+          sleeper.setAttribute('height', '14');
+          sleeper.setAttribute('rx', '1');
+          sleeper.setAttribute('fill', '#4E392C');
+          sleeper.setAttribute('transform', `translate(${p.x.toFixed(1)}, ${p.y.toFixed(1)}) rotate(${angle.toFixed(1)})`);
+          sleepersGroup.appendChild(sleeper);
+        }
+      }
+
+      // Position train smoothly on the curved railway track
+      function updateTrainPosition(progress) {
+        if (!trackLength) return null;
+        const dist = progress * trackLength;
+        const pt = railwayCurve.getPointAtLength(dist);
+        const p1 = railwayCurve.getPointAtLength(Math.max(0, dist - 8));
+        const p2 = railwayCurve.getPointAtLength(Math.min(trackLength, dist + 8));
+        const angle = Math.atan2(p2.y - p1.y, p2.x - p1.x) * (180 / Math.PI);
+        const scale = window.innerWidth < 600 ? 0.78 : 0.96;
+
+        movingTrain.setAttribute(
+          'transform',
+          `translate(${pt.x.toFixed(2)}, ${(pt.y - 3).toFixed(2)}) rotate(${angle.toFixed(2)}) scale(${scale})`
+        );
+        return { pt, angle, scale };
+      }
+
+      // Emit soft rising smoke clouds from locomotive smokestack
+      function spawnSmokePuff() {
+        if (!pageWelcome.classList.contains('active') || reducedMotion || isTransitioning) return;
+
+        // Get exact chimney screen coordinates from the SVG transform
+        const svgPoint = landscapeSvg.createSVGPoint();
+        svgPoint.x = 70; // chimney x inside train local coords
+        svgPoint.y = -66; // chimney top y inside train local coords
+        const matrix = movingTrain.getScreenCTM();
+        if (!matrix) return;
+
+        const screenPt = svgPoint.matrixTransform(matrix);
+        const stageRect = landscapeStage.getBoundingClientRect();
+        const localX = screenPt.x - stageRect.left;
+        const localY = screenPt.y - stageRect.top;
+
+        if (localX < -20 || localX > stageRect.width + 20) return;
+
+        const puff = document.createElement('span');
+        puff.className = 'smoke-puff';
+        const size = 12 + Math.random() * 10;
+        puff.style.left = (localX - size / 2) + 'px';
+        puff.style.top = (localY - size / 2) + 'px';
+        puff.style.setProperty('--s', size.toFixed(1) + 'px');
+        puff.style.setProperty('--dur', (1.8 + Math.random() * 0.8).toFixed(2) + 's');
+        smokeLayer.appendChild(puff);
+
+        setTimeout(() => {
+          if (puff.parentNode) puff.parentNode.removeChild(puff);
+        }, 2700);
+      }
+
+      // Continuous smooth train loop along the landscape
+      function startTrainAnimation() {
+        stopTrainAnimation();
+        if (reducedMotion) {
+          updateTrainPosition(0.46);
+          return;
+        }
+
+        let lastTime = performance.now();
+        function frame(now) {
+          const dt = Math.min(0.05, (now - lastTime) / 1000);
+          lastTime = now;
+          trainProgress += dt * 0.068; // gentle scenic cruising speed
+          if (trainProgress > 1.0) trainProgress = 0.0;
+          updateTrainPosition(trainProgress);
+          trainRaf = requestAnimationFrame(frame);
+        }
+
+        trainRaf = requestAnimationFrame(frame);
+        smokeTimer = setInterval(spawnSmokePuff, 360);
+      }
+
+      function stopTrainAnimation() {
+        if (trainRaf !== null) {
+          cancelAnimationFrame(trainRaf);
+          trainRaf = null;
+        }
+        if (smokeTimer !== null) {
+          clearInterval(smokeTimer);
+          smokeTimer = null;
+        }
+      }
+
+      // Transition: Train charges toward foreground & camera follows into station
+      function startJourney() {
+        if (isTransitioning) return;
+        isTransitioning = true;
+        stopTrainAnimation();
+
+        if (reducedMotion) {
+          pageWelcome.classList.remove('active');
+          pageDetails.classList.add('active', 'arrived');
+          isTransitioning = false;
+          return;
+        }
+
+        worldViewport.classList.add('camera-follow');
+        movingTrain.style.opacity = '0';
+
+        // Launch foreground train zooming across the camera
+        trainZoomWrap.classList.add('active');
+        zoomLocomotive.classList.remove('charge');
+        void zoomLocomotive.offsetWidth;
+        zoomLocomotive.classList.add('charge');
+
+        setTimeout(() => {
+          journeyWipe.classList.add('active');
+        }, 560);
+
+        setTimeout(() => {
+          pageWelcome.classList.remove('active');
+          pageDetails.classList.add('active');
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          void pageDetails.offsetWidth;
+          journeyWipe.classList.remove('active');
+          pageDetails.classList.add('arrived');
+        }, 1180);
+
+        setTimeout(() => {
+          trainZoomWrap.classList.remove('active');
+          zoomLocomotive.classList.remove('charge');
+          worldViewport.classList.remove('camera-follow');
+          movingTrain.style.opacity = '1';
+          isTransitioning = false;
+        }, 1680);
+      }
+
+      // Return cleanly to the Welcome Page & restart journey
+      function backToWelcome() {
+        if (isTransitioning) return;
+        isTransitioning = true;
+
+        journeyWipe.classList.add('active');
+
+        setTimeout(() => {
+          pageDetails.classList.remove('arrived', 'active');
+          pageWelcome.classList.add('active');
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          smokeLayer.innerHTML = '';
+          trainProgress = 0.22;
+          updateTrainPosition(trainProgress);
+          journeyWipe.classList.remove('active');
+        }, 520);
+
+        setTimeout(() => {
+          startTrainAnimation();
+          isTransitioning = false;
+        }, 900);
+      }
+
+      btnStart.addEventListener('click', startJourney);
+      btnBack.addEventListener('click', backToWelcome);
+
+      // Initialize landscape and train
+      buildSleepers();
+      updateTrainPosition(trainProgress);
+      startTrainAnimation();
+    })();
+  </script>
+</body>
+</html>
